@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.python-version.local
+
+# Real personal data — never commit, only the .example.md templates are tracked
+data/profile.md
+data/submission.md
+data/job_profile.md
+
+# browser-use run artifacts
+browser_use_logs/
+*.log
