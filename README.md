@@ -78,6 +78,15 @@ Each run:
 
 ## Design notes
 
+- **Custom Responses-API LLM adapter** — `google.gemma-4-31b` on Bedrock
+  Mantle only serves the OpenAI *Responses* API, not Chat Completions (which
+  is all browser-use's built-in `ChatOpenAI` speaks). `bedrock_mantle_llm.py`
+  implements browser-use's `BaseChatModel` protocol directly against
+  `client.responses.create(...)`, reusing browser-use's own message
+  serializer and JSON-schema optimizer so text, vision and structured `done`
+  output all behave the same as with any other provider. If you swap
+  `BEDROCK_MODEL_ID` to a model that *does* support Chat Completions, this
+  adapter still works — it doesn't rely on anything Gemma-specific.
 - **Tool allow-list** — every agent only gets `navigate`, `click`, `input`,
   `select_dropdown`, `dropdown_options`, `find_text`, `extract`, `scroll`,
   `wait`, `done`. Web search, file I/O, tab management, JS execution,
