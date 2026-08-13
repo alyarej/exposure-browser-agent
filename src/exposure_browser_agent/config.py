@@ -39,3 +39,7 @@ AGENT_LAB_BASE_URL = f"{PORTAL_BASE_URL}/beginner-track/agent-lab"
 
 # The agent must never leave the portal (Genel Kurallar in the brief).
 ALLOWED_DOMAINS = ["student.exposureai.org", "*.exposureai.org"]
+
+# Turn off if BEDROCK_MODEL_ID points at a text-only model (screenshots are
+# dropped from the prompt instead of sent as unusable image content).
+USE_VISION = os.environ.get("AGENT_USE_VISION", "true").strip().lower() != "false"

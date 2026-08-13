@@ -109,6 +109,7 @@ async def run() -> bool:
             llm=get_llm(),
             browser_session=browser,
             tools=build_tools(),
+            use_vision=config.USE_VISION,
             extend_system_message=(
                 "Stay strictly on student.exposureai.org. Choose the project "
                 "only from reasoning over the on-page brief — never from a "

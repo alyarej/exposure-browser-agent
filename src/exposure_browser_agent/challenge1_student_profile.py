@@ -101,6 +101,7 @@ async def run() -> bool:
             llm=get_llm(),
             browser_session=browser,
             tools=build_tools(),
+            use_vision=config.USE_VISION,
             extend_system_message=(
                 "Stay strictly on student.exposureai.org. Never fabricate data "
                 "that wasn't given to you in the task. Never click a reset / "

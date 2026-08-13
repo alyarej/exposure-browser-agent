@@ -70,11 +70,18 @@ uv run python run_challenge3.py
 Each run:
 
 1. Opens a **visible** Chromium window and navigates to the portal.
-2. Pauses and waits for **you** to complete the Magic Link login by hand.
-3. Once you press Enter in the terminal, the agent takes over that same
-   authenticated session and works the challenge end-to-end.
+2. Pauses and waits for **you** to complete the Magic Link login by hand —
+   press Enter in the terminal once you're logged in (or, if the script
+   isn't attached to an interactive terminal, run
+   `touch /tmp/exposure_browser_agent_login_done`).
+3. Once you confirm, the agent takes over that same authenticated session
+   and works the challenge end-to-end.
 4. Prints the final result (BAŞARILI ✓ / BAŞARISIZ) once it has actually
    verified the success message on the page — never before.
+
+If `BEDROCK_MODEL_ID` points at a text-only model, set `AGENT_USE_VISION=false`
+in `.env` — otherwise leave it at the default (`true`), which is what
+Gemma 4 31B needs.
 
 ## Design notes
 

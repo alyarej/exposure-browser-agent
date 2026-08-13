@@ -162,6 +162,7 @@ async def run() -> bool:
                 browser_session=browser,
                 tools=build_tools(),
                 output_model_schema=RoundResult,
+                use_vision=config.USE_VISION,
                 extend_system_message=EXTEND_SYSTEM_MESSAGE,
             )
             history = await agent.run()
@@ -200,6 +201,7 @@ async def run() -> bool:
             browser_session=browser,
             tools=build_tools(),
             output_model_schema=FinalCheck,
+            use_vision=config.USE_VISION,
             extend_system_message=EXTEND_SYSTEM_MESSAGE,
         )
         check_history = await check_agent.run()
